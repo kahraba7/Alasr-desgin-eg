@@ -6,49 +6,62 @@
 <meta name="claude:search" content="مجسم ثلاثي الأبعاد تفاعلي لعلبتين كرتون بتصميم براند القصر (تيل وذهبي): علبة على شكل فانوس بقاعدة وسقف، وعلبة سداسية بجناحين وحبلين. تقدر تفرد العلبة لشكلها المسطح وتطويها خطوة بخطوة وتفتح وتقفل. شبه dieline أو net للتغليف.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f3f0e9;--bg2:#fbfaf6;--fg:#1d1b17;--card:#fff;--seg:#e4dfd2;--ac:#1f6f8b;--acfg:#fff;--bd:#d9d3c4;--mut:#6d675a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141416;--bg2:#232328;--fg:#ece8df;--card:#202024;--seg:#2d2d33;--ac:#5bb6d6;--acfg:#0e171b;--bd:#3a3a41;--mut:#a29c8e}}
-:root[data-theme="dark"]{--bg:#141416;--bg2:#232328;--fg:#ece8df;--card:#202024;--seg:#2d2d33;--ac:#5bb6d6;--acfg:#0e171b;--bd:#3a3a41;--mut:#a29c8e}
+:root{--bg:#f3f0e9;--bg2:#fbfaf6;--fg:#1d1b17;--card:#fff;--seg:#e4dfd2;--ac:#1f6f8b;--acfg:#fff;--bd:#d9d3c4;--mut:#6d675a;--stage:radial-gradient(120% 90% at 50% 25%,var(--bg2),var(--bg));box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141416;--bg2:#232328;--fg:#ece8df;--card:#202024;--seg:#2d2d33;--ac:#5bb6d6;--acfg:#0e171b;--bd:#3a3a41;--mut:#a29c8e;--stage:radial-gradient(72% 64% at 50% 46%,#5d5d6a 0%,#41414b 42%,#26262c 78%,#1a1a1e 100%)}}
+:root[data-theme="dark"]{--bg:#141416;--bg2:#232328;--fg:#ece8df;--card:#202024;--seg:#2d2d33;--ac:#5bb6d6;--acfg:#0e171b;--bd:#3a3a41;--mut:#a29c8e;--stage:radial-gradient(72% 64% at 50% 46%,#5d5d6a 0%,#41414b 42%,#26262c 78%,#1a1a1e 100%)}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
 body{display:flex;flex-direction:column}
-#v{flex:1;min-height:0;position:relative;touch-action:none;background:radial-gradient(120% 90% at 50% 25%,var(--bg2),var(--bg))}
+#v{flex:1;min-height:0;position:relative;touch-action:none;background:var(--stage)}
 #v canvas{display:block;width:100%;height:100%}
-#top{position:absolute;top:10px;inset-inline:0;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2;pointer-events:none}
-#top .seg{pointer-events:auto}
-#hint{font-size:12px;color:var(--mut)}
-#dz button{padding:6px 9px}
-#dn{font-size:12px;font-weight:700;color:var(--ac)}
+html,body{height:100dvh}
+#top{flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 12px 6px;background:var(--bg)}
+#top .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#top .row .seg:first-child{flex:1}
+#top .row .seg:first-child button{flex:1}
+#dz{flex:1}
+#dz button{flex:1;padding:6px 0;font-size:13px;min-width:0}
+#dn{font-size:12px;font-weight:700;color:var(--ac);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hint{position:absolute;bottom:6px;inset-inline:0;text-align:center;font-size:11px;color:var(--mut);pointer-events:none;transition:opacity .6s}
+#hint.gone{opacity:0}
 .seg{display:flex;background:var(--seg);border-radius:12px;padding:3px;gap:2px}
 .seg button{border:0;background:transparent;color:var(--fg);font:inherit;font-size:14px;padding:8px 16px;border-radius:9px;cursor:pointer}
 .seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.2);font-weight:600}
 .seg.sm button{font-size:13px;padding:6px 14px}
-#leg{position:absolute;bottom:10px;inset-inline-start:12px;display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mut)}
+#leg{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;padding:4px 12px 8px;font-size:11px;color:var(--mut);background:var(--bg)}
 #leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}
-#ui{background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.12);padding:12px 16px 14px}
-#steps{display:flex;gap:8px;margin-bottom:8px}
+#ui{flex:none;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.12);padding:6px 16px 10px}
+#grab{display:block;width:44px;height:5px;border:0;border-radius:3px;background:var(--bd);margin:0 auto 8px;padding:0;cursor:pointer}
+#ui.min .ctl,#ui.min #cap{display:none}
+#steps{display:flex;gap:8px;margin-bottom:6px}
 .st{flex:1;font-size:12px;color:var(--mut)}
 .st div{height:4px;border-radius:2px;background:var(--bd);overflow:hidden;margin-top:5px}
 .st b{display:block;height:100%;width:0;background:var(--ac)}
-#cap{font-size:14px;line-height:1.55;min-height:44px;margin-bottom:8px}
-.ctl{margin-bottom:6px}
+#cap{font-size:13px;line-height:1.45;min-height:38px;margin-bottom:6px}
+.ctl{margin-bottom:2px}
 .hd{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}
-input[type=range]{width:100%;direction:ltr;accent-color:var(--ac);margin:6px 0 0}
-.ends{display:flex;justify-content:space-between;direction:ltr;font-size:11px;color:var(--mut)}
+input[type=range]{flex:1;min-width:0;direction:ltr;accent-color:var(--ac);margin:0}
+.rg{display:flex;align-items:center;gap:8px;direction:ltr;font-size:11px;color:var(--mut);margin-top:2px}
+.seg.sm button{white-space:nowrap}
+@media (max-height:700px){#cap{min-height:0}#top{gap:4px;padding-top:6px}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Lalezar&family=Reem+Kufi:wght@600&family=Aref+Ruqaa:wght@700&family=Amiri:wght@700&family=El+Messiri:wght@700&family=Cinzel:wght@600&family=Noto+Kufi+Arabic:wght@800&display=swap" rel="stylesheet">
 </head>
 <body>
-<div id="v">
-  <div id="top"><div class="seg"><button id="t0" class="on">بوكس الفانوس</button><button id="t1">البوكس التاني</button></div><div class="seg sm" id="dz"></div><div id="dn"></div><div class="seg sm"><button id="ar">دوران تلقائي</button></div><div id="hint">اسحب للدوران · قرّب بإصبعين</div></div>
-  <div id="leg"></div>
+<div id="top">
+  <div class="row"><div class="seg"><button id="t0" class="on">بوكس الفانوس</button><button id="t1">البوكس التاني</button></div><div class="seg sm"><button id="ar">دوران تلقائي</button></div></div>
+  <div class="row"><div class="seg sm" id="dz"></div></div>
+  <div id="dn"></div>
 </div>
+<div id="v"><div id="hint">اسحب للدوران · قرّب بإصبعين</div></div>
+<div id="leg"></div>
 <div id="ui">
+  <button id="grab" aria-label="تصغير/تكبير اللوحة"></button>
   <div id="steps"></div>
   <div id="cap"></div>
   <div class="ctl"><div class="hd"><span>الطي</span><div class="seg sm"><button id="b1">افرد</button><button id="b2">اطوي</button></div></div>
-    <input id="sf" type="range" min="0" max="100" value="100"><div class="ends"><span>مفرود</span><span>مطوي</span></div></div>
+    <div class="rg"><span>مفرود</span><input id="sf" type="range" min="0" max="100" value="100"><span>مطوي</span></div></div>
   <div class="ctl"><div class="hd"><span>الفتح والقفل</span><div class="seg sm"><button id="b4">اقفل</button><button id="b3">افتح</button></div></div>
-    <input id="sl" type="range" min="0" max="100" value="0"><div class="ends"><span>مقفول</span><span>مفتوح</span></div></div>
+    <div class="rg"><span>مقفول</span><input id="sl" type="range" min="0" max="100" value="0"><span>مفتوح</span></div></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -211,7 +224,7 @@ DZ.push(
  c:{base:[SD1,TC1],wall:[SD1,TC1],lid:[CR,TC1],gold:['#d9b36a','#c99f50'],div:[SD2,SD2]},
  bag:[['#e4cfaa','#d6b98a'],[SD1,SD2],[SD1,SD2],[SD1,SD2]],inf:[SD1,SD2,'#7e3520'],
  art:Object.assign(gen({b1:TC1,b2:TC2,t1:'#cfa05a',t2:'#b8883f',g1:SD1,g2:SD2,ac:CR,tx:'#7e3520',mono:CR,tt:'#5a2312'}),{
-  label1:(x,w,h,P)=>{fillG(x,w,h,TC1,TC2);const aw=Math.min(w*.4,h*.4),ah=h*.58,ay=h*.1,cx=w/2;[-1,1].forEach(d=>{x.fillStyle='rgba(244,233,210,.12)';archP(x,cx+d*aw*.86,ay+ah*.56,aw*.62,ah*.44);x.fill();x.strokeStyle='rgba(244,233,210,.5)';x.lineWidth=1.5;x.stroke()});x.save();archP(x,cx,ay,aw,ah);x.fillStyle=CR;x.fill();x.clip();const R=aw*.72,by=ay+ah*.72;x.drawImage(IMG.bowl,cx-R,by-R,R*2,R*2);x.restore();x.strokeStyle=CR;x.lineWidth=4;archP(x,cx,ay,aw,ah);x.stroke();crescent(x,cx,ay+ah*.13,aw*.07,TC1);x.fillStyle='rgba(244,233,210,.5)';x.fillRect(w*.12,ay+ah,w*.76,2);txt(x,RK,cx,h*.79,Math.min(w*.12,h*.075),CR,700,EM);txt(x,TAG,cx,h*.865,Math.min(w*.05,h*.034),'#f0dcb4',700);sp(x,'AL QASR · SINCE 1980',cx,h*.94,Math.min(w*.037,h*.025),CR,3);frame(x,P,'rgba(244,233,210,.55)',1.5,.97)},
+  label1:(x,w,h,P)=>{fillG(x,w,h,TC1,TC2);const aw=Math.min(w*.4,h*.4),ah=h*.55,ay=h*.07,cx=w/2;[-1,1].forEach(d=>{x.fillStyle='rgba(244,233,210,.12)';archP(x,cx+d*aw*.86,ay+ah*.56,aw*.62,ah*.44);x.fill();x.strokeStyle='rgba(244,233,210,.5)';x.lineWidth=1.5;x.stroke()});x.save();archP(x,cx,ay,aw,ah);x.fillStyle=CR;x.fill();x.clip();const R=aw*.72,by=ay+ah*.72;x.drawImage(IMG.bowl,cx-R,by-R,R*2,R*2);x.restore();x.strokeStyle=CR;x.lineWidth=4;archP(x,cx,ay,aw,ah);x.stroke();crescent(x,cx,ay+ah*.13,aw*.07,TC1);x.fillStyle='rgba(244,233,210,.5)';x.fillRect(w*.12,ay+ah,w*.76,2);txt(x,RK,cx,h*.79,Math.min(w*.12,h*.075),CR,700,EM);txt(x,TAG,cx,h*.865,Math.min(w*.05,h*.034),'#f0dcb4',700);sp(x,'AL QASR · SINCE 1980',cx,h*.94,Math.min(w*.037,h*.025),CR,3);frame(x,P,'rgba(244,233,210,.55)',1.5,.97)},
   kraft:(x,w,h,P)=>{fillG(x,w,h,SD1,SD2);x.save();x.globalAlpha=.12;x.fillStyle=TC1;const s=Math.max(40,w/4);for(let i=0;i<w/s+1;i++)for(let j=0;j<4;j++){archP(x,i*s+s/2,j*h*.27,s*.82,h*.25);x.fill()}x.restore();frame(x,P,TC2,2,.93);logo(x,w/2,h*.38,Math.min(w*.32,h*.28));sp(x,'ROASTED NUTS & SEEDS',w/2,h*.68,Math.min(w*.05,h*.034),TC2,3);txt(x,RK,w/2,h*.78,Math.min(w*.12,h*.08),TC1,700,EM);txt(x,TAG2,w/2,h*.87,Math.min(w*.05,h*.034),'#5a2312',700)},
   bagFront:(x,w,h)=>{fillG(x,w,h,TC1,TC2);x.save();x.globalAlpha=.12;x.fillStyle=CR;const s=w/6;for(let i=0;i<7;i++){archP(x,i*s,h*.55,s*.8,h*.4);x.fill()}x.restore();mono(x,w/2,h*.34,w*.19,CR);txt(x,RK,w/2,h*.6,w*.075,CR,700,EM);hot(x,w,h,CR)}})},
 {n:'تايبوجرافي حديث',s:'خط كوفي ضخم + مساحات بيضا (إيديتوريال)',rope:GD,strap:DT,
@@ -229,11 +242,11 @@ DZ.push(
   kraft:(x,w,h,P)=>{fillG(x,w,h,CK1,CK2);khat(x,w,h,Math.max(46,w/4.5),CH,.06);frame(x,P,CH,2.5,.93);mono(x,w/2,h*.38,Math.min(w*.34,h*.3),CH);x.fillStyle=CH;x.fillRect(w*.3,h*.66,w*.4,1.5);txt(x,RK,w/2,h*.75,Math.min(w*.13,h*.09),CH,700,AM);txt(x,TAG,w/2,h*.85,Math.min(w*.055,h*.038),CRM,700)},
   bagFront:(x,w,h)=>{fillG(x,w,h,CK1,CK2);const R=Math.min(w*.2,h*.25),cx=w/2,cy=h*.4;x.drawImage(IMG.bowl,cx-R,cy-R,R*2,R*2);[1.07,1.13].forEach((k,i)=>{x.strokeStyle=CH;x.lineWidth=i?1.2:2.4;x.beginPath();x.arc(cx,cy,R*k,0,7);x.stroke()});txt(x,RK,cx,h*.74,w*.07,CH,700,AM);hot(x,w,h,CH)}})},
 {n:'مونوجرام الفوانيس',s:'نمط فوانيس وأهلّة متكرر زي الماركات العالمية',rope:GD2,strap:TL2,
- c:{base:[TL2,CRE],wall:[TL2,CRE],lid:[TD,CRE],gold:[TL2,TD],div:[CRE,CRE]},
+ c:{base:[TL2,CRE],wall:[TL2,CRE],lid:[TD,CRE],gold:[CRE,'#efe5cd'],div:[CRE,CRE]},
  bag:[['#efe5cd','#e3d6b8'],[CRE,'#efe5cd'],[CRE,'#efe5cd'],[CRE,'#efe5cd']],inf:[TL2,TD,CRE],
  art:Object.assign(gen({b1:CRE,b2:'#efe5cd',t1:TL2,t2:TD,g1:CRE,g2:'#efe5cd',ac:GD2,tx:TD,tt:CRE}),{
   label1:(x,w,h,P)=>{fillG(x,w,h,CRE,'#efe5cd');mgram(x,w,h,Math.min(w,h)/4.2,TL2,GD2,1);const cw=Math.min(w*.56,h*.42),ch=h*.62,cx=w/2,cy0=h*.17;x.save();x.lineJoin='round';archP(x,cx,cy0,cw,ch);x.strokeStyle=CRE;x.lineWidth=18;x.stroke();x.fillStyle=TD;x.fill();x.strokeStyle=GD2;x.lineWidth=3;x.stroke();x.restore();mono(x,cx,cy0+ch*.44,Math.min(cw*.46,h*.17),CRE);txt(x,RK,cx,cy0+ch*.78,Math.min(cw*.22,h*.07),'#e8cf92',700,AR);frame(x,P,GD2,1.5,.975)},
-  kraft:(x,w,h,P)=>{fillG(x,w,h,TL2,TD);mgram(x,w,h,Math.min(w,h)/4.2,'#e8cf92','#e8cf92',.28);const bw=w*.66,bh=h*.54,bx=(w-bw)/2,by=h*.16;x.fillStyle=CRE;rr(x,bx,by,bw,bh,bw*.08);x.fill();x.strokeStyle=GD2;x.lineWidth=2.5;rr(x,bx+bw*.04,by+bw*.04,bw*.92,bh-bw*.08,bw*.05);x.stroke();logo(x,w/2,by+bh*.38,Math.min(bw*.5,bh*.42));sp(x,'ROASTED NUTS & SEEDS',w/2,by+bh*.8,Math.min(bw*.075,bh*.05),TD,3);txt(x,RK,w/2,h*.83,Math.min(w*.12,h*.08),'#e8cf92',700,AR);frame(x,P,GD2,2,.95)},
+  kraft:(x,w,h,P)=>{fillG(x,w,h,TL2,TD);mgram(x,w,h,Math.min(w,h)/4.2,'#e8cf92','#e8cf92',.28);const bw=w*.56,bh=h*.54,bx=(w-bw)/2,by=h*.2;x.fillStyle=CRE;rr(x,bx,by,bw,bh,bw*.08);x.fill();x.strokeStyle=GD2;x.lineWidth=2.5;rr(x,bx+bw*.04,by+bw*.04,bw*.92,bh-bw*.08,bw*.05);x.stroke();logo(x,w/2,by+bh*.38,Math.min(bw*.5,bh*.42));sp(x,'ROASTED NUTS & SEEDS',w/2,by+bh*.8,Math.min(bw*.075,bh*.05),TD,3);txt(x,RK,w/2,h*.83,Math.min(w*.12,h*.08),'#e8cf92',700,AR);frame(x,P,GD2,2,.95)},
   bagFront:(x,w,h)=>{fillG(x,w,h,CRE,'#efe5cd');x.save();x.beginPath();x.rect(0,0,w,h*.74);x.clip();mgram(x,w,h,w/9,TL2,GD2,.9);x.restore();x.fillStyle=CRE;x.fillRect(0,h*.74,w,h*.26);x.fillStyle=GD2;x.fillRect(0,h*.74,w,3);const bw=w*.4,bh=h*.5,bx=(w-bw)/2,by=h*.12;x.fillStyle=CRE;rr(x,bx,by,bw,bh,bw*.08);x.fill();x.strokeStyle=GD2;x.lineWidth=2;x.stroke();logo(x,w/2,by+bh*.4,bw*.34);txt(x,RK,w/2,by+bh*.82,bw*.14,TD,700,AR);hot(x,w,h,TD)}})}
 );
 
@@ -243,11 +256,11 @@ const tilePat=(x,w,h,sz,a)=>{const i=IMG.pat,th=sz*i.height/i.width;x.save();x.g
 const glow=(x,cx,cy,r,a)=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,'rgba(233,196,110,'+a+')');g.addColorStop(1,'rgba(233,196,110,0)');x.fillStyle=g;x.fillRect(0,0,x.canvas.width,x.canvas.height)};
 DZ[0].own={
  roofImg:(x,w,h,P)=>{fillG(x,w,h,'#0b6169','#042a2f');khat(x,w,h,Math.max(36,w/5),G1,.1);glow(x,w/2,h*.62,h*.5,.25);const i=IMG.moonstar,d=h*.5;x.drawImage(i,w/2-d/2,h*.36,d,d*i.height/i.width);frame(x,P,G1,2,.9);sp(x,'AL QASR',w/2,h*.93,h*.05,G1,4)},
- label1:(x,w,h,P)=>{fillG(x,w,h,'#0b6169','#042a2f');glow(x,w/2,h*.33,h*.55,.3);khat(x,w,h,Math.max(46,w/4.5),G1,.08);
-  const ch=h*.6,cw=ch*IMG.cres.width/IMG.cres.height;x.drawImage(IMG.cres,w/2-cw/2,h*.04,cw,ch);
-  [[.3,.2,.022],[.7,.3,.03],[.34,.44,.018],[.66,.13,.02],[.74,.5,.016]].forEach(q=>star(x,w*q[0],h*q[1],h*q[2],G1,0,G1));
-  frame(x,P,G1,2,.95);cornerOrn(x,P,Math.min(w,h)*.22);
-  txt(x,RK,w/2,h*.745,Math.min(w*.115,h*.078),G1,700,AR);txt(x,TAG,w/2,h*.815,Math.min(w*.04,h*.03),'#f1e3c0',700);mono(x,w/2,h*.915,Math.min(w*.06,h*.05),G1)},
+  label1:(x,w,h,P)=>{fillG(x,w,h,'#0b6169','#042a2f');glow(x,w/2,h*.33,h*.55,.3);khat(x,w,h,Math.max(46,w/4.5),G1,.08);
+   const ch=h*.5,cw=ch*IMG.cres.width/IMG.cres.height;x.drawImage(IMG.cres,w/2-cw/2,h*.035,cw,ch);
+   [[.3,.2,.022],[.7,.3,.03],[.34,.4,.018],[.66,.13,.02],[.74,.45,.016]].forEach(q=>star(x,w*q[0],h*q[1],h*q[2],G1,0,G1));
+   frame(x,P,G1,2,.95);cornerOrn(x,P,Math.min(w,h)*.2);
+   txt(x,RK,w/2,h*.655,Math.min(w*.15,h*.1),G1,700,AR);mono(x,w/2,h*.845,Math.min(w*.115,h*.115),G1)},
  wallInfo:(x,w,h,P)=>{fillG(x,w,h,'#0b5961','#052e33');tilePat(x,w,h,w*.3,.22);frame(x,P,G1,2,.95);cornerOrn(x,P,Math.min(w,h)*.17);
   mono(x,w/2,h*.28,Math.min(w*.2,h*.2),G1);txt(x,RK,w/2,h*.505,Math.min(w*.1,h*.07),G1,700,AR);txt(x,TAG,w/2,h*.58,Math.min(w*.04,h*.029),'#f1e3c0',700);info(x,w,h,G1)},
  baseIn:(x,w,h,P)=>{fillG(x,w,h,'#0b6169','#052e33');khat(x,w,h,w/5,G1,.14);const d=Math.min(w,h)*.92,i=IMG.mand;x.drawImage(i,w/2-d/2,h/2-d*i.height/i.width/2,d,d*i.height/i.width);mono(x,w/2,h/2,w*.1,G1);frame(x,P,G1,3,.97)},
@@ -260,9 +273,9 @@ const tileIc=(x,w,h,sz,a)=>{const i=IMG.icons,th=sz*i.height/i.width;x.save();x.
 DZ[1].own={
  roofImg:(x,w,h)=>{fillG(x,w,h,KR1,KR2);x.drawImage(IMG.roofk,0,0,w,h)},
  trayWallOut:(x,w,h)=>{fillG(x,w,h,'#d3b98f','#bfa275');tileIc(x,w,h,h*1.1,.2);x.fillStyle=TL;x.fillRect(0,0,w,h*.07);x.fillRect(0,h*.93,w,h*.07);x.fillStyle=KR1;x.fillRect(w*.3,h*.3,w*.4,h*.4);sp(x,'AL QASR · 1980',w/2,h*.5,h*.16,TL,4)},
- label1:(x,w,h,P)=>{fillG(x,w,h,KR1,KR2);tileIc(x,w,h,w*.5,.09);frame(x,P,TL,2.5,.94);logo(x,w/2,h*.16,Math.min(w*.17,h*.16));
-  txt(x,RK,w/2,h*.355,Math.min(w*.11,h*.075),TL,700,AR);const i=IMG.sack,hh=h*.45,ww=hh*i.width/i.height;x.drawImage(i,w/2-ww/2,h*.41,ww,hh);
-  sp(x,'ROASTED NUTS & SEEDS',w/2,h*.93,Math.min(w*.04,h*.03),TL,3)},
+  label1:(x,w,h,P)=>{fillG(x,w,h,KR1,KR2);tileIc(x,w,h,w*.5,.09);frame(x,P,TL,2.5,.94);logo(x,w/2,h*.19,Math.min(w*.15,h*.145));
+   txt(x,RK,w/2,h*.385,Math.min(w*.143,h*.0975),TL,700,AR);const i=IMG.sack,hh=h*.42,ww=hh*i.width/i.height;x.drawImage(i,w/2-ww/2,h*.45,ww,hh);
+   sp(x,'ROASTED NUTS & SEEDS',w/2,h*.935,Math.min(w*.04,h*.03),TL,3)},
  wallInfo:(x,w,h,P)=>{fillG(x,w,h,KR1,KR2);tileIc(x,w,h,w*.5,.09);frame(x,P,TL,2.5,.94);const i=IMG.collage,d=h*.44;x.drawImage(i,w/2-d*i.width/i.height/2,h*.07,d*i.width/i.height,d);
   txt(x,RK,w/2,h*.59,Math.min(w*.1,h*.07),TL,700,AR);info(x,w,h,TL)},
  baseIn:(x,w,h,P)=>{fillG(x,w,h,KR1,KR2);const d=Math.min(w,h)*.92,i=IMG.sketch,ox=w/2-d/2,oy=h/2-d/2,cx=ox+d*.793,cy=oy+d*.79,r=d*.125;x.drawImage(i,ox,oy,d,d);
@@ -275,8 +288,8 @@ DZ[1].own={
 /* ---------- Design 3 (هلال دهبي) ---------- */
 const IV1='#fbf7ee',IV2='#efe5cd';
 DZ[2].own={
- label1:(x,w,h,P)=>{fillG(x,w,h,IV1,IV2);khat(x,w,h,Math.max(50,w/4),GD2,.07);const i=IMG.moonstar,ww=w*.56;x.drawImage(i,w/2-ww/2,h*.07,ww,ww*i.height/i.width);
-  frame(x,P,GD2,1.5,.96);cornerOrn(x,P,Math.min(w,h)*.17);txt(x,RK,w/2,h*.77,Math.min(w*.12,h*.082),TD,700,AR);logo(x,w/2,h*.895,Math.min(w*.055,h*.05))},
+  label1:(x,w,h,P)=>{fillG(x,w,h,IV1,IV2);khat(x,w,h,Math.max(50,w/4),GD2,.07);const i=IMG.moonstar,ww=w*.41;x.drawImage(i,w/2-ww/2,h*.055,ww,ww*i.height/i.width);
+   frame(x,P,GD2,1.5,.96);cornerOrn(x,P,Math.min(w,h)*.17);txt(x,RK,w/2,h*.665,Math.min(w*.156,h*.107),TD,700,AR);logo(x,w/2,h*.845,Math.min(w*.12,h*.12))},
  wallInfo:(x,w,h,P)=>{fillG(x,w,h,IV1,IV2);tilePat(x,w,h,w*.3,.5);frame(x,P,GD2,1.5,.96);cornerOrn(x,P,Math.min(w,h)*.15);
   logo(x,w/2,h*.28,Math.min(w*.2,h*.2));txt(x,RK,w/2,h*.505,Math.min(w*.1,h*.07),TD,700,AR);txt(x,TAG,w/2,h*.58,Math.min(w*.04,h*.029),'#8a6a2a',700);info(x,w,h,TD)},
  baseIn:(x,w,h,P)=>{fillG(x,w,h,IV1,IV2);const d=Math.min(w,h)*.92,i=IMG.mand;x.drawImage(i,w/2-d/2,h/2-d*i.height/i.width/2,d,d*i.height/i.width);logo(x,w/2,h/2,w*.07);frame(x,P,GD2,3,.97)},
@@ -290,12 +303,12 @@ DZ[2].own={
 const CRM4='#fbf7ee',T4a='#11828a',T4b='#0a5a61';
 const star8=(x,cx,cy,w)=>{const i=IMG.star8,h=w*i.height/i.width;x.drawImage(i,cx-w/2,cy-h/2,w,h)};
 DZ[3].own={
- label1:(x,w,h,P)=>{fillG(x,w,h,T4a,T4b);khat(x,w,h,Math.max(60,w/3.4),CRM4,.22);const cy=h*.4,r=Math.min(w*.36,h*.3);star(x,w/2,cy,r*1.12,CRM4,0,CRM4);star(x,w/2,cy,r*1.04,GD2,2.5);star8(x,w/2,cy,r*2.02);
-  frame(x,P,GD2,2,.96);txt(x,RK,w/2,h*.82,Math.min(w*.12,h*.08),CRM4,600,KF);txt(x,TAG,w/2,h*.91,Math.min(w*.045,h*.032),'#e8cf92',700)},
+  label1:(x,w,h,P)=>{fillG(x,w,h,T4a,T4b);khat(x,w,h,Math.max(60,w/3.4),CRM4,.22);const cy=h*.35,r=Math.min(w*.29,h*.225);star(x,w/2,cy,r*1.12,CRM4,0,CRM4);star(x,w/2,cy,r*1.04,GD2,2.5);star8(x,w/2,cy,r*2.02);
+   frame(x,P,GD2,2,.96);txt(x,RK,w/2,h*.705,Math.min(w*.156,h*.104),CRM4,600,KF);mono(x,w/2,h*.85,Math.min(w*.12,h*.12),CRM4)},
  wallInfo:(x,w,h,P)=>{fillG(x,w,h,T4a,T4b);khat(x,w,h,Math.max(60,w/3.4),CRM4,.2);frame(x,P,GD2,2,.96);mono(x,w/2,h*.29,Math.min(w*.2,h*.2),CRM4);
   txt(x,RK,w/2,h*.58,Math.min(w*.1,h*.07),CRM4,600,KF);info(x,w,h,CRM4)},
  baseIn:(x,w,h,P)=>{fillG(x,w,h,CRM4,'#efe5cd');khat(x,w,h,w/5,T4a,.12);star8(x,w/2,h/2,Math.min(w,h)*.74);frame(x,P,GD2,3,.97)},
- roofImg:(x,w,h,P)=>{fillG(x,w,h,'#d6ad5a','#b78a3d');khat(x,w,h,Math.max(36,w/5),CRM4,.22);frame(x,P,CRM4,2,.9);const cy=h*.62,r=h*.2;star(x,w/2,cy,r*1.12,CRM4,0,CRM4);star(x,w/2,cy,r,T4b,0,T4a);mono(x,w/2,cy,r*.62,CRM4)},
+  roofImg:(x,w,h,P)=>{fillG(x,w,h,'#ecd197','#d9b36c');khat(x,w,h,Math.max(36,w/5),CRM4,.22);frame(x,P,CRM4,2,.9);const cy=h*.64,r=h*.235;star(x,w/2,cy,r*1.12,CRM4,0,CRM4);star(x,w/2,cy,r,T4b,0,T4a);mono(x,w/2,cy,r*.78,CRM4)},
  trayIn:(x,w,h,P)=>{fillG(x,w,h,'#0d6e76',T4b);const r=IMG.ring;if(w/h>2){x.drawImage(r,r.width*.07,r.height*.01,r.width*.86,r.height*.2,0,0,w,h);x.fillStyle=GD2;x.fillRect(0,h-3,w,3);return}
   khat(x,w,h,w/6,CRM4,.12);const d=w*.99;x.drawImage(r,w/2-d/2,h/2-d*r.height/r.width/2,d,d*r.height/r.width)},
  trayWallOut:(x,w,h)=>{fillG(x,w,h,'#d6ad5a','#b78a3d');x.fillStyle=CRM4;x.fillRect(0,0,w,h*.06);x.fillRect(0,h*.94,w,h*.06);khat(x,w,h,h*.5,CRM4,.25);x.fillStyle='#c99f50';x.fillRect(w*.3,h*.28,w*.4,h*.44);sp(x,'AL QASR · 1980',w/2,h*.5,h*.15,T4b,4)}
@@ -304,8 +317,8 @@ DZ[3].own={
 /* ---------- Design 5 (عنبر ملكي) ---------- */
 const PL1='#3a2142',PL2='#1a0d20';
 DZ[4].own={
- label1:(x,w,h,P)=>{fillG(x,w,h,PL1,PL2);khat(x,w,h,Math.max(46,w/4.5),G5,.08);glow(x,w*.3,h*.8,h*.5,.14);const i=IMG.choc,ww=w*.86,hh=ww*i.height/i.width;x.drawImage(i,-w*.02,h-hh,ww,hh);
-  mono(x,w/2,h*.115,Math.min(w*.075,h*.07),G5);txt(x,RK,w/2,h*.215,Math.min(w*.11,h*.075),G5,700,AR);frame(x,P,G5,2,.95);cornerOrn(x,P,Math.min(w,h)*.14)},
+  label1:(x,w,h,P)=>{fillG(x,w,h,PL1,PL2);khat(x,w,h,Math.max(46,w/4.5),G5,.08);glow(x,w*.3,h*.8,h*.5,.14);const i=IMG.choc,ww=w*.86,hh=ww*i.height/i.width;x.drawImage(i,w*.07,h-hh+hh*.24,ww,hh);
+   mono(x,w/2,h*.125,Math.min(w*.095,h*.095),G5);txt(x,RK,w/2,h*.262,Math.min(w*.143,h*.0975),G5,700,AR);frame(x,P,G5,2,.95);cornerOrn(x,P,Math.min(w,h)*.14)},
  wallInfo:(x,w,h,P)=>{fillG(x,w,h,PL1,PL2);tilePat(x,w,h,w*.3,.2);frame(x,P,G5,2,.95);cornerOrn(x,P,Math.min(w,h)*.15);mono(x,w/2,h*.28,Math.min(w*.2,h*.2),G5);
   txt(x,RK,w/2,h*.505,Math.min(w*.1,h*.07),G5,700,AR);txt(x,TAG,w/2,h*.58,Math.min(w*.04,h*.029),'#ecd9a8',700);info(x,w,h,G5)},
  baseIn:(x,w,h,P)=>{fillG(x,w,h,PL1,PL2);khat(x,w,h,w/5,G5,.1);const d=Math.min(w,h)*.92,i=IMG.mand;x.drawImage(i,w/2-d/2,h/2-d*i.height/i.width/2,d,d*i.height/i.width);mono(x,w/2,h/2,w*.1,G5);frame(x,P,G5,3,.97)},
@@ -318,9 +331,9 @@ DZ[4].own={
 /* ---------- Design 6 (حبر منتصف الليل) ---------- */
 const tileG=(x,w,h,sz,a)=>{const i=IMG.iconsg,th=sz*i.height/i.width;x.save();x.globalAlpha=a;for(let r=0,Y=0;Y<h;Y+=th*1.05,r++)for(let X=(r&1?-sz*.5:0);X<w;X+=sz*1.05)x.drawImage(i,X,Y,sz,th);x.restore()};
 DZ[5].own={
- label1:(x,w,h,P)=>{fillG(x,w,h,INK1,INK2);khat(x,w,h,Math.max(46,w/4.5),GI,.05);const aw=Math.min(w*.7,h*.52),ay=h*.07,ah=h*.74;x.save();x.strokeStyle=GI;x.lineWidth=2.5;archP(x,w/2,ay,aw,ah);x.stroke();archP(x,w/2,ay+aw*.05,aw*.9,ah-aw*.05);x.lineWidth=1.2;x.stroke();x.restore();
-  const i=IMG.moonstar,ww=aw*.5;x.drawImage(i,w/2-ww/2,ay+ah*.12,ww,ww*i.height/i.width);mono(x,w/2,ay+ah*.67,Math.min(aw*.2,h*.1),GI);txt(x,RK,w/2,ay+ah*.89,Math.min(aw*.2,h*.075),GI,700,AM);
-  sp(x,'AL QASR · SINCE 1980',w/2,h*.95,Math.min(w*.04,h*.027),GI,3);frame(x,P,GI,1.5,.975);cornerOrn(x,P,Math.min(w,h)*.15)},
+  label1:(x,w,h,P)=>{fillG(x,w,h,INK1,INK2);khat(x,w,h,Math.max(46,w/4.5),GI,.05);const aw=Math.min(w*.7,h*.52),ay=h*.07,ah=h*.74;x.save();x.strokeStyle=GI;x.lineWidth=4.5;archP(x,w/2,ay,aw,ah);x.stroke();archP(x,w/2,ay+aw*.05,aw*.9,ah-aw*.05);x.lineWidth=2;x.stroke();x.restore();
+   const i=IMG.moonstar,ww=aw*.38;x.drawImage(i,w/2-ww/2,ay+ah*.1,ww,ww*i.height/i.width);mono(x,w/2,ay+ah*.54,Math.min(aw*.25,h*.12),GI);txt(x,RK,w/2,ay+ah*.79,Math.min(aw*.26,h*.0975),GI,700,AM);
+   sp(x,'AL QASR · SINCE 1980',w/2,h*.945,Math.min(w*.04,h*.027),GI,3);frame(x,P,GI,1.5,.975);cornerOrn(x,P,Math.min(w,h)*.15)},
  wallInfo:(x,w,h,P)=>{fillG(x,w,h,INK1,INK2);tileG(x,w,h,w*.5,.16);frame(x,P,GI,1.5,.975);cornerOrn(x,P,Math.min(w,h)*.14);mono(x,w/2,h*.28,Math.min(w*.2,h*.2),GI);
   txt(x,RK,w/2,h*.505,Math.min(w*.1,h*.07),GI,700,AM);txt(x,TAG,w/2,h*.58,Math.min(w*.04,h*.029),'#e9d8ad',700);info(x,w,h,GI)},
  baseIn:(x,w,h,P)=>{fillG(x,w,h,INK2,INK1);khat(x,w,h,w/5,GI,.08);glow(x,w/2,h/2,w*.5,.2);star8(x,w/2,h/2,Math.min(w,h)*.74);frame(x,P,GI,3,.97)},
@@ -356,7 +369,7 @@ const mgr=(x,w,h,c,o)=>{o=o||{};x.save();const rows=Math.ceil(h/(c*.8))+2,cols=M
 const cartouche=(x,cx,cy,w,h,fill,line)=>{x.save();x.lineJoin='round';archP(x,cx,cy,w,h);x.shadowColor='rgba(0,30,34,.5)';x.shadowBlur=16;x.shadowOffsetY=6;x.fillStyle=fill;x.fill();x.restore();x.save();x.strokeStyle=line;x.lineWidth=2.6;archP(x,cx,cy,w,h);x.stroke();archP(x,cx,cy+w*.035,w*.93,h-w*.035);x.lineWidth=1;x.stroke();x.restore()};
 DZ[9].own={
  label1:(x,w,h,P)=>{fillG(x,w,h,MG1,MGD);paper(x,w,h,.04);const cx=w/2;
-  mgr(x,w,h,Math.min(w,h)/4.1,{cR:MGG,cN:MGL,aR:.95,aN:.6,sp:1});
+  mgr(x,w,h,Math.min(w,h)/3.6,{cR:MGG,cN:MGL,aR:.8,aN:.42,sp:1});
   const cw=Math.min(w*.56,h*.5),ch=h*.74,cy0=h*.09;cartouche(x,cx,cy0,cw,ch,MGC,MGG);
   sprH(x,'g0',cx,cy0+ch*.17,ch*.2,0);logo(x,cx,cy0+ch*.47,Math.min(cw*.4,ch*.22));
   rule(x,cx-cw*.28,cx+cw*.28,cy0+ch*.68,MGG,1.2,.9);txt(x,RK,cx,cy0+ch*.79,Math.min(cw*.2,h*.07),MG2,700,AR);sp(x,'SINCE 1980',cx,cy0+ch*.92,Math.min(cw*.055,h*.026),MG1,4);
@@ -371,8 +384,8 @@ DZ[9].own={
  baseIn:(x,w,h,P)=>{fillG(x,w,h,MG1,MGD);paper(x,w,h,.04);mgr(x,w,h,w/4.2,{cR:MGG,cN:MGL,aR:.9,aN:.45,sp:1});const cx=w/2,cy=h/2,R=w*.17;
   x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.fillStyle=MGC;x.shadowColor='rgba(0,30,34,.5)';x.shadowBlur=10;x.fill();x.restore();x.strokeStyle=MGG;x.lineWidth=2.2;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();x.lineWidth=1;x.beginPath();x.arc(cx,cy,R*.88,0,7);x.stroke();
   sprH(x,'g2',cx,cy,R*1.25,0);frame(x,P,MGG,3,.97)},
- trayIn:(x,w,h,P)=>{if(w/h>2){fillG(x,w,h,MG1,MGD);mgr(x,w,h,h*.62,{cR:MGG,cN:MGL,aR:.95,aN:.6,sp:1});rule(x,0,w,h-3,MGG,3,1);return}
-  fillG(x,w,h,MG1,MGD);paper(x,w,h,.04);mgr(x,w,h,w/5.2,{cR:MGG,cN:MGL,aR:.95,aN:.6,sp:1});frame(x,P,MGG,3,.97)},
+ trayIn:(x,w,h,P)=>{if(w/h>2){fillG(x,w,h,'#fbf6ea','#efe5cd');mgr(x,w,h,h*.62,{aR:.3,aN:.16});rule(x,0,w,h-3,MGG,3,1);return}
+  fillG(x,w,h,'#fbf6ea','#efe5cd');paper(x,w,h,.04);mgr(x,w,h,w/5.2,{aR:.3,aN:.16});frame(x,P,MGG,3,.97)},
  trayWallOut:(x,w,h)=>{fillG(x,w,h,'#e8cf92','#c99f50');x.fillStyle=MGD;x.fillRect(0,0,w,h*.06);x.fillRect(0,h*.94,w,h*.06);sp(x,'AL QASR · 1980',w/2,h*.5,h*.16,MGD,4)}
 };
 
@@ -392,14 +405,14 @@ DZ[6].own={
   x.restore();
   x.strokeStyle='rgba(244,233,210,.8)';x.lineWidth=1.4;archP(x,cx,ay+aw*.035,aw*.93,ah-aw*.035);x.stroke();
   x.fillStyle='rgba(244,233,210,.55)';x.fillRect(w*.13,ay+ah+1,w*.74,2);
-  txt(x,RK,cx,h*.795,Math.min(w*.125,h*.078),CR,700,EM);txt(x,TAG,cx,h*.865,Math.min(w*.05,h*.034),'#f0dcb4',700);sp(x,'AL QASR · SINCE 1980',cx,h*.94,Math.min(w*.037,h*.025),CR,3);frame(x,P,'rgba(244,233,210,.6)',1.5,.97)},
+  txt(x,RK,cx,h*.745,Math.min(w*.1625,h*.1014),CR,700,EM);mono(x,cx,h*.885,Math.min(w*.088,h*.088),CR);frame(x,P,'rgba(244,233,210,.6)',1.5,.97)},
  wallInfo:(x,w,h,P)=>{fillG(x,w,h,SD1,SD2);paper(x,w,h,.05);
   x.save();x.globalAlpha=.12;{const i7=IMG.arch7,tw=w/3,th=tw*i7.height/i7.width;for(let j=0;j*th<h;j++)for(let i=0;i<3;i++)x.drawImage(i7,i*tw,j*th,tw,th)}x.restore();
   const cx=w/2,aw=Math.min(w*.3,h*.3),ay=h*.055,ah=h*.43;
   x.save();archP(x,cx,ay,aw,ah);x.fillStyle=CR;x.fill();x.strokeStyle=TC1;x.lineWidth=2.4;x.stroke();x.restore();
   x.strokeStyle=TC1;x.lineWidth=1;archP(x,cx,ay+aw*.06,aw*.88,ah-aw*.06);x.stroke();
   mono(x,cx,ay+ah*.56,aw*.54,TC1);crescent(x,cx-aw*.02,ay+ah*.16,aw*.07,TC1,-.5);star(x,cx+aw*.07,ay+ah*.13,aw*.02,TC1,0,TC1);
-  spr(x,'cut1',w*.14,h*.12,w*.15,-.6,{sh:5,sa:.25});spr(x,'cut3',w*.07,h*.3,w*.11,.4,{sh:5,sa:.25});spr(x,'cut4',w*.86,h*.12,w*.17,.5,{sh:5,sa:.25});spr(x,'cut2',w*.92,h*.3,w*.13,-.3,{sh:5,sa:.25});
+  spr(x,'cut1',w*.19,h*.15,w*.12,-.6,{sh:5,sa:.25});spr(x,'cut3',w*.17,h*.3,w*.09,.4,{sh:5,sa:.25});spr(x,'cut4',w*.81,h*.15,w*.13,.5,{sh:5,sa:.25});spr(x,'cut2',w*.83,h*.3,w*.095,-.3,{sh:5,sa:.25});
   txt(x,RK,cx,h*.545,Math.min(w*.1,h*.07),TC1,700,EM);txt(x,TAG,cx,h*.612,Math.min(w*.04,h*.029),BRN,700);
   frame(x,P,TC1,2,.95);info(x,w,h,TC2)},
  roofImg:(x,w,h,P)=>{fillG(x,w,h,TC1,TC2);paper(x,w,h,.05);khat(x,w,h,Math.max(36,w/5),CR,.1);frame(x,P,'rgba(244,233,210,.6)',2,.9);
@@ -420,15 +433,15 @@ DZ[6].own={
 const INKT='#0a4a50',INKG='#b98e3f',PAP1='#f6f1e7',PAP2='#ebe3d2';
 const txtFit=(x,s,cx,cy,maxW,col,wt,f,maxS)=>{let sz=maxS||400;x.font=(wt||800)+' '+sz+'px '+f;const m=x.measureText(s).width;if(m>maxW)sz*=maxW/m;txt(x,s,cx,cy,sz,col,wt,f);return sz};
 const rule=(x,x0,x1,y,col,lw,a)=>{x.save();x.globalAlpha=a==null?1:a;x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.moveTo(x0,y);x.lineTo(x1,y);x.stroke();x.restore()};
+const span=(P,y)=>{let lo=1e9,hi=-1e9;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];if(a[1]!==b[1]&&(a[1]-y)*(b[1]-y)<=0){const X=a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]);lo=Math.min(lo,X);hi=Math.max(hi,X)}}return[lo,hi]};
 const SK=['sk0','sk1','sk2','sk3','sk4','sk5','sk6','sk7'];
 DZ[7].own={
- label1:(x,w,h,P)=>{fillG(x,w,h,PAP1,PAP2);paper(x,w,h,.05);const cx=w/2;
-  sp(x,'EST. 1980  ·  AL QASR',cx,h*.072,Math.min(w*.034,h*.026),INKG,4);rule(x,w*.1,w*.9,h*.105,INKT,1.2,.5);
-  const s1=txtFit(x,'رمضان',cx,h*.29,w*.88,INKT,800,NK,300);
-  const s2=txtFit(x,'كريم',w*.665,h*.505,w*.5,INKG,800,NK,300);
-  spr(x,'engr8',w*.27,h*.685,w*.46,0,{sh:8,sa:.2});
-  rule(x,w*.12,w*.88,h*.8,INKT,1.2,.5);sp(x,'ROASTED NUTS & SEEDS',cx,h*.845,Math.min(w*.04,h*.03),INKT,4);
-  logo(x,cx,h*.925,Math.min(w*.07,h*.055));frame(x,P,INKT,1.2,.975)},
+  label1:(x,w,h,P)=>{fillG(x,w,h,PAP1,PAP2);paper(x,w,h,.05);const cx=w/2,sw=(y,k)=>{const s=span(P,y);return[s[0],s[1],(s[1]-s[0])*k]};
+   sp(x,'EST. 1980  ·  AL QASR',cx,h*.072,Math.min(w*.034,h*.026),INKG,4);rule(x,w*.1,w*.9,h*.105,INKT,1.2,.5);
+   const a1=sw(h*.27,.8);txtFit(x,'رمضان',cx,h*.27,a1[2],INKT,800,NK,300);
+   const a2=sw(h*.46,.85),kw=Math.min(a2[2]*.54,w*.44),kx=a2[1]-(a2[1]-a2[0])*.075-kw/2;txtFit(x,'كريم',kx,h*.46,kw,INKG,800,NK,300);
+   spr(x,'engr8',w*.28,h*.7,w*.42,0,{sh:8,sa:.2});logo(x,w*.76,h*.7,Math.min(w*.11,h*.11));
+   rule(x,w*.12,w*.88,h*.835,INKT,1.2,.5);sp(x,'ROASTED NUTS & SEEDS',cx,h*.875,Math.min(w*.04,h*.03),INKT,4);frame(x,P,INKT,1.2,.975)},
  wallInfo:(x,w,h,P)=>{fillG(x,w,h,INKT,'#06353a');paper(x,w,h,.05);
   x.save();x.globalAlpha=.07;txtFit(x,'كريم',w*.5,h*.3,w*1.15,PAP1,800,NK,500);x.restore();
   spr(x,'sk0',w*.13,h*.11,w*.22,-.5,{sh:7,sa:.4});spr(x,'sk5',w*.88,h*.12,w*.2,.5,{sh:7,sa:.4});spr(x,'sk1',w*.1,h*.4,w*.15,.9,{sh:7,sa:.4});spr(x,'sk3',w*.91,h*.41,w*.17,-.4,{sh:7,sa:.4});
@@ -450,11 +463,10 @@ DZ[7].own={
 const CC1='#2b1a12',CC2='#160c08',CHM='#dcc391',CHD='#b08d57',CRM9='#f5ecd9',CRM9b='#eadcc0';
 const dust=(x,w,h,seed,n,col,mx,ym)=>{const R=rndS(seed);x.save();for(let i=0;i<n;i++){const px=R()*w,py=R()*h*(ym||1),r=.8+R()*(mx||2.2);x.globalAlpha=.25+R()*.55;const g=x.createRadialGradient(px,py,0,px,py,r*3);g.addColorStop(0,rg(col,.9));g.addColorStop(1,rg(col,0));x.fillStyle=g;x.beginPath();x.arc(px,py,r*3,0,7);x.fill();if(R()<.18){x.globalAlpha=.8;star(x,px,py,r*3.2,col,0,col)}}x.restore()};
 DZ[8].own={
- label1:(x,w,h,P)=>{fillG(x,w,h,CC1,CC2);paper(x,w,h,.04);const cx=w/2;mist(x,cx,h*.38,h*.5,'#e0b867',.2);dust(x,w,h,5,60,CHM,2.2,.72);
-  const ch=h*.68,cw=ch*IMG.cres.width/IMG.cres.height;x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=18;x.shadowOffsetY=8;x.drawImage(IMG.cres,cx-cw/2,h*.035,cw,ch);x.restore();
-  txt(x,RK,cx,h*.78,Math.min(w*.125,h*.078),CHM,700,AM);rule(x,w*.3,w*.7,h*.835,CHM,1,.6);star(x,cx,h*.835,h*.016,CHM,0,CHM);
-  txt(x,TAG,cx,h*.885,Math.min(w*.045,h*.032),CRM9,700);sp(x,'AL QASR · SINCE 1980',cx,h*.95,Math.min(w*.034,h*.023),CHM,3);
-  frame(x,P,CHM,1.5,.975);cornerOrn(x,P,Math.min(w,h)*.15)},
+  label1:(x,w,h,P)=>{fillG(x,w,h,CC1,CC2);paper(x,w,h,.04);const cx=w/2;mist(x,cx,h*.36,h*.5,'#e0b867',.2);dust(x,w,h,5,60,CHM,2.2,.72);
+   const ch=h*.6,cw=ch*IMG.cres.width/IMG.cres.height;x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=18;x.shadowOffsetY=8;x.drawImage(IMG.cres,cx-cw/2,h*.035,cw,ch);x.restore();
+   txt(x,RK,cx,h*.715,Math.min(w*.1625,h*.1014),CHM,700,AM);rule(x,w*.3,w*.7,h*.775,CHM,1,.6);star(x,cx,h*.775,h*.016,CHM,0,CHM);
+   mono(x,cx,h*.865,Math.min(w*.095,h*.095),CHM);frame(x,P,CHM,1.5,.975);cornerOrn(x,P,Math.min(w,h)*.15)},
  wallInfo:(x,w,h,P)=>{fillG(x,w,h,CRM9,CRM9b);paper(x,w,h,.05);tilePat(x,w,h,w*.3,.6);
   x.save();const g=x.createRadialGradient(w/2,h*.3,0,w/2,h*.3,w*.34);g.addColorStop(0,rg(CRM9,.95));g.addColorStop(1,rg(CRM9,0));x.fillStyle=g;x.fillRect(0,0,w,h*.62);x.restore();
   mono(x,w/2,h*.27,Math.min(w*.2,h*.2),CC1);txt(x,RK,w/2,h*.5,Math.min(w*.1,h*.07),CC1,700,AM);txt(x,TAG,w/2,h*.575,Math.min(w*.04,h*.029),'#6b4a2a',700);
@@ -475,8 +487,28 @@ DZ[8].own={
 /* ---------- tray slanted walls: art strips (bd0..bd9) + AL QASR text ---------- */
 const TWC=['#e0b867','#0a5a61','#9a7428','#0a5a61','#d4aa5a','#d9b36a','#7e2f18','#0a4a50','#dcc391','#e8cf92'];
 const TWP={1:['rgba(216,194,160,.94)','#0a5a61'],7:['rgba(247,242,232,.95)','#0a4a50'],3:['rgba(251,247,238,.92)','#0a5a61'],6:['rgba(246,237,216,.95)','#7e2f18'],9:['rgba(8,56,62,.9)','#e8cf92']};
-const makeTW=i=>(x,w,h)=>{x.drawImage(IMG['bd'+i],0,0,w,h);const pl=TWP[i];if(pl){x.save();x.fillStyle=pl[0];rr(x,w/2-h*.45,h*.05,h*.9,h*.9,h*.16);x.fill();x.restore()}mono(x,w/2,h*.5,h*.5,pl?pl[1]:TWC[i])};
+const TW10=(x,w,h)=>{fillG(x,w,h,'#fbf6ea','#efe5cd');mgr(x,w,h,h*.62,{aR:.3,aN:.16});rule(x,0,w,3,MGG,3,1);rule(x,0,w,h-3,MGG,3,1);x.save();x.fillStyle='rgba(251,246,234,.92)';rr(x,w/2-h*.45,h*.05,h*.9,h*.9,h*.16);x.fill();x.restore();mono(x,w/2,h*.5,h*.5,MG2)};
+const makeTW=i=>i===9?TW10:(x,w,h)=>{x.drawImage(IMG['bd'+i],0,0,w,h);if(typeof TWW!=='undefined'&&TWW[i]){x.fillStyle=TWW[i];x.fillRect(0,0,w,h)}const pl=TWP[i];if(pl){x.save();x.fillStyle=pl[0];rr(x,w/2-h*.45,h*.05,h*.9,h*.9,h*.16);x.fill();x.restore()}mono(x,w/2,h*.5,h*.5,pl?pl[1]:TWC[i])};
 for(let i=0;i<10;i++)DZ[i].own=Object.assign(DZ[i].own||{},{trayWallOut:makeTW(i)});
+/* ---------- box 2 strip: one pattern per design (instead of plain AL QASR) ---------- */
+const bFr=(x,w,h,c)=>{rule(x,0,w,h*.09,c,2,.9);rule(x,0,w,h*.91,c,2,.9)};
+const bPl=(x,w,h,fill,line,txtc,s)=>{x.save();x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=8;x.fillStyle=fill;rr(x,w*.2,h*.22,w*.6,h*.56,h*.16);x.fill();x.restore();x.strokeStyle=line;x.lineWidth=1.6;rr(x,w*.2,h*.22,w*.6,h*.56,h*.16);x.stroke();sp(x,s||'AL QASR',w/2,h/2,h*.21,txtc,6)};
+const BANDS=[
+ (x,w,h)=>{fillG(x,w,h,'#0a5961','#052e33');tilePat(x,w,h,h*1.1,.32);bFr(x,w,h,G1);bPl(x,w,h,'#073f45',G1,G1)},
+ (x,w,h)=>{fillG(x,w,h,'#d3b98f','#bfa275');tileIc(x,w,h,h*1.25,.3);x.fillStyle=TL;x.fillRect(0,0,w,h*.07);x.fillRect(0,h*.93,w,h*.07);bPl(x,w,h,KR1,TL,TL)},
+ (x,w,h)=>{fillG(x,w,h,IV1,IV2);[.06,.14,.86,.94].forEach((u,i)=>{crescent(x,w*u,h*.5+(i%2?-1:1)*h*.12,h*.12,GD2,i%2?-.45:.45);star(x,w*u+(i%2?-1:1)*w*.03,h*.5-(i%2?-1:1)*h*.2,h*.03,GD2,0,GD2)});bFr(x,w,h,GD2);bPl(x,w,h,IV1,GD2,TD)},
+ (x,w,h)=>{fillG(x,w,h,T4a,T4b);khat(x,w,h,h*.62,CRM4,.34);bFr(x,w,h,GD2);bPl(x,w,h,T4b,GD2,CRM4)},
+ (x,w,h)=>{fillG(x,w,h,PL1,PL2);tilePat(x,w,h,h*1.1,.3);bFr(x,w,h,G5);bPl(x,w,h,'#1f1026',G5,G5)},
+ (x,w,h)=>{fillG(x,w,h,INK2,INK1);x.save();x.strokeStyle=GI;x.globalAlpha=.55;x.lineWidth=1.6;const s=h*.62;for(let i=-1;i*s<w+s;i++){archP(x,i*s+s/2,h*.16,s*.78,h*.84);x.stroke()}x.restore();bFr(x,w,h,GI);bPl(x,w,h,INK1,GI,GI)},
+ (x,w,h)=>{fillG(x,w,h,TC1,TC2);x.save();x.fillStyle='rgba(244,233,210,.2)';x.strokeStyle='rgba(244,233,210,.5)';x.lineWidth=1.4;const s=h*.7;for(let i=-1;i*s<w+s;i++){archP(x,i*s+s/2,h*.14,s*.8,h*.86);x.fill();x.stroke()}x.restore();bFr(x,w,h,CR);bPl(x,w,h,TC2,CR,CR)},
+ (x,w,h)=>{fillG(x,w,h,PAP1,PAP2);x.save();x.globalAlpha=.9;const sz=h*.4;x.font='800 '+sz+'px '+NK;x.textAlign='center';x.textBaseline='middle';x.direction='rtl';let px=-sz*.4,k=0;while(px<w+sz*2){const t=k%2?'كريم':'رمضان';x.fillStyle=k%2?INKG:INKT;const m=x.measureText(t).width;x.fillText(t,px+m/2,h*.5);px+=m+sz*.32;k++}x.restore();bFr(x,w,h,INKT);bPl(x,w,h,PAP1,INKG,INKT)},
+ (x,w,h)=>{fillG(x,w,h,CC1,CC2);dust(x,w,h,11,46,CHM,2);bFr(x,w,h,CHM);bPl(x,w,h,CC2,CHM,CHM)},
+ (x,w,h)=>{fillG(x,w,h,CRE,'#efe5cd');mgr(x,w,h,h*.9,{aR:.55,aN:.3});bFr(x,w,h,MGG);bPl(x,w,h,MGC,MGG,MG2)}
+];
+BANDS.forEach((f,i)=>{DZ[i].own.band=f});
+/* tray skirts: soften loud art (2,7), light plate where logo was lost (9) */
+const TWW={1:'rgba(219,198,162,.55)',6:'rgba(150,64,36,.6)'};
+TWP[8]=['rgba(245,236,217,.95)','#2b1a12'];
 let di=0,ci=0;
 const WINF=['#e0b867','#0a5a61','#0a5a61','#0a5a61','#d4aa5a','#d9b36a','#ecd9a8','#08383d','#c3a46b','#0a5a61'];
 function roofImg(x,w,h){x.drawImage(IMG['rf'+di],0,0,w,h)}
@@ -623,6 +655,9 @@ function pick(i){
 }
 function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();fit();}
 addEventListener('resize',resize);
+if(window.ResizeObserver)new ResizeObserver(()=>resize()).observe(wrap);
+$('grab').onclick=()=>$('ui').classList.toggle('min');
+renderer.domElement.addEventListener('pointerdown',()=>$('hint').classList.add('gone'),{once:true});
 $('t0').onclick=()=>pick(0);$('t1').onclick=()=>pick(1);
 sf.oninput=()=>{fold=tf=sf.value/100;fit()};
 sl.oninput=()=>{lid=tl=sl.value/100};
