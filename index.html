@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>بوكس الفانوس والبوكس التاني – طي وفتح 3D</title>
-<meta name="claude:search" content="مجسم ثلاثي الأبعاد تفاعلي لعلبتين كرتون بتصميم براند القصر (تيل وذهبي): علبة على شكل فانوس بقاعدة وسقف، وعلبة سداسية بجناحين وحبلين. تقدر تفرد العلبة لشكلها المسطح وتطويها خطوة بخطوة وتفتح وتقفل. شبه dieline أو net للتغليف.">
+<meta name="claude:search" content="مجسم ثلاثي الأبعاد تفاعلي لبوكس فانوس رمضاني لمحل القصر للمكسرات. تقدر تلف المجسم وتطويه وتفرده وتفتحه وتقفله وتقارن بين تصاميم الألوان. أربع نسخ جديدة من تصميم ليلة رمضان بألوان تركواز وعاجي وكحلي وعنابي. شبيه بمعاينة تغليف 3D.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f3f0e9;--bg2:#fbfaf6;--fg:#1d1b17;--card:#fff;--seg:#e4dfd2;--ac:#1f6f8b;--acfg:#fff;--bd:#d9d3c4;--mut:#6d675a;--stage:radial-gradient(120% 90% at 50% 25%,var(--bg2),var(--bg));box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -882,7 +882,54 @@ mk(19,{n:'سفرة المغرب',s:'صورة من فوق لسفرة رمضان �
 });
 }
 
-const SHOW=[0,1,2,3,9,10,11,12,13,14,15,16,17,18,19];
+/* ===== 4 ألوان لتصميم 1 (ليلة رمضان): نفس التصميم بالظبط، ألوان مختلفة ===== */
+(function(){
+const glow2=(x,cx,cy,r,a,c)=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,rg(c,a));g.addColorStop(1,rg(c,0));x.fillStyle=g;x.fillRect(0,0,x.canvas.width,x.canvas.height)};
+const lgo=(x,m,cx,cy,w)=>m.col?logo(x,cx,cy,w):mono(x,cx,cy,w,m.LC);
+const build=(i,m)=>{
+ const own={
+  roofImg:(x,w,h,P)=>{fillG(x,w,h,m.r1,m.r2);khat(x,w,h,Math.max(36,w/5),m.G,m.ka);glow2(x,w/2,h*.62,h*.5,m.ga,m.gl);const im=IMG.moonstar,d=h*.5;x.drawImage(im,w/2-d/2,h*.36,d,d*im.height/im.width);frame(x,P,m.G,2,.9);sp(x,'AL QASR',w/2,h*.93,h*.05,m.G,4)},
+  label1:(x,w,h,P)=>{fillG(x,w,h,m.b1,m.b2);glow2(x,w/2,h*.33,h*.55,m.ga,m.gl);khat(x,w,h,Math.max(46,w/4.5),m.G,m.ka*.8);
+   const ch=h*.5,cw=ch*IMG.cres.width/IMG.cres.height;x.drawImage(IMG.cres,w/2-cw/2,h*.035,cw,ch);
+   [[.3,.2,.022],[.7,.3,.03],[.34,.4,.018],[.66,.13,.02],[.74,.45,.016]].forEach(q=>star(x,w*q[0],h*q[1],h*q[2],m.G,0,m.G));
+   frame(x,P,m.G,2,.95);cornerOrn(x,P,Math.min(w,h)*.2);
+   txt(x,RK,w/2,h*.655,Math.min(w*.15,h*.1),m.RKc,700,AR);lgo(x,m,w/2,h*.845,Math.min(w*.115,h*.115))},
+  wallInfo:(x,w,h,P)=>{fillG(x,w,h,m.w1,m.w2);tilePat(x,w,h,w*.3,m.pa);frame(x,P,m.G,2,.95);cornerOrn(x,P,Math.min(w,h)*.17);
+   lgo(x,m,w/2,h*.28,Math.min(w*.2,h*.2));txt(x,RK,w/2,h*.505,Math.min(w*.1,h*.07),m.RKc,700,AR);txt(x,TAG,w/2,h*.58,Math.min(w*.04,h*.029),m.TX,700);info(x,w,h,m.IC)},
+  baseIn:(x,w,h,P)=>{fillG(x,w,h,m.b1,m.b2);khat(x,w,h,w/5,m.G,m.ka*1.4);const d=Math.min(w,h)*.92,im=IMG.mand;x.drawImage(im,w/2-d/2,h/2-d*im.height/im.width/2,d,d*im.height/im.width);lgo(x,m,w/2,h/2,w*.1);frame(x,P,m.G,3,.97)},
+  trayIn:(x,w,h,P)=>{if(w/h>2){fillG(x,w,h,m.t1,m.t2);khat(x,w,h,h*.9,m.G,m.ka*1.2);const r=IMG.ring;x.drawImage(r,r.width*.07,r.height*.01,r.width*.86,r.height*.2,0,0,w,h);x.fillStyle=m.G;x.fillRect(0,h-3,w,3);return}
+   fillG(x,w,h,m.t1,m.t2);khat(x,w,h,w/6,m.G,m.ka*1.3);const im=IMG.ring,d=w*.99;x.drawImage(im,w/2-d/2,h/2-d*im.height/im.width/2,d,d*im.height/im.width)},
+  trayWallOut:(x,w,h)=>{fillG(x,w,h,m.t1,m.t2);khat(x,w,h,h*.8,m.G,m.ka*1.5);x.fillStyle=m.G;x.fillRect(0,0,w,3);x.fillRect(0,h-3,w,3);lgo(x,m,w/2,h*.5,h*.5)},
+  band:(x,w,h)=>{fillG(x,w,h,m.b1,m.b2);bFr(x,w,h,m.G)}
+ };
+ DZ[i]={n:m.n,s:m.s,rope:'#c99f50',strap:'#c99f50',c:m.c,bag:[[m.b1,m.b2],[m.b1,m.b2],[m.b1,m.b2],[m.b1,m.b2]],inf:[m.b1,m.b2,m.G],
+  art:Object.assign(gen({b1:m.b1,b2:m.b2,t1:'#d9b866',t2:'#c99f50',g1:m.b1,g2:m.b2,ac:m.G,tx:m.TX,mono:m.G}),{kraft:(x,w,h)=>{x.fillStyle=m.b1;x.fillRect(0,0,w,h)}}),own};
+ WINF[i]=m.IC;
+};
+const GOLDC={gold:['#d9b866','#c99f50'],div:['#e7cf94','#e7cf94']};
+/* 21 · تركواز فاتح (نفس لون اللوجو #30828b) */
+build(20,{n:'ليلة رمضان · تركواز اللوجو',s:'نفس تصميم 1 بتركواز فاتح #30828b زي اللوجو بالظبط',
+ b1:'#34888f',b2:'#2a7078',r1:'#379099',r2:'#2a727a',w1:'#34888f',w2:'#27696f',t1:'#30828b',t2:'#26676e',
+ G:'#f0d58f',LC:'#f0d58f',RKc:'#f6e2ae',TX:'#fbf7ee',IC:'#fbf1d6',gl:'#ffe9b0',ga:.28,ka:.1,pa:.2,
+ c:Object.assign({base:['#30828b','#25666d'],wall:['#d4b062','#25666d'],lid:['#30828b','#30828b']},GOLDC)});
+/* 22 · كريمي عاجي + تيل (فاتح فخم) */
+build(21,{n:'ليلة رمضان · عاجي',s:'نفس تصميم 1 على خلفية كريمي عاجي بلمسات دهبي وتيل',col:1,
+ b1:'#fbf7ee',b2:'#efe5cd',r1:'#fbf7ee',r2:'#ecdfc0',w1:'#fbf7ee',w2:'#efe5cd',t1:'#f6eedb',t2:'#e8dbb8',
+ G:'#b78a3d',LC:'#30828b',RKc:'#0a5a61',TX:'#0a5a61',IC:'#0a5a61',gl:'#e8cf92',ga:.35,ka:.16,pa:.26,
+ c:Object.assign({base:['#fbf7ee','#e6dcc2'],wall:['#d4b062','#e6dcc2'],lid:['#fbf7ee','#fbf7ee']},GOLDC)});
+/* 23 · كحلي ليلي */
+build(22,{n:'ليلة رمضان · كحلي ليلي',s:'نفس تصميم 1 بكحلي سماء رمضان + دهبي',
+ b1:'#123a52',b2:'#071a28',r1:'#14405a',r2:'#06141f',w1:'#113650',w2:'#06141f',t1:'#0f3149',t2:'#06141f',
+ G:'#e0b867',LC:'#e0b867',RKc:'#e0b867',TX:'#f1e3c0',IC:'#e0b867',gl:'#e9c46e',ga:.28,ka:.1,pa:.2,
+ c:Object.assign({base:['#123a52','#0a2133'],wall:['#d4b062','#0a2133'],lid:['#14405a','#14405a']},GOLDC)});
+/* 24 · عنابي ملكي */
+build(23,{n:'ليلة رمضان · عنابي ملكي',s:'نفس تصميم 1 بعنابي غامق + دهبي (ملكي)',
+ b1:'#6e2438',b2:'#2e0d18',r1:'#762a3f',r2:'#26080f',w1:'#64203a',w2:'#26080f',t1:'#5a1c30',t2:'#26080f',
+ G:'#e6c077',LC:'#e6c077',RKc:'#e6c077',TX:'#f6e6c4',IC:'#e6c077',gl:'#f0cf86',ga:.26,ka:.1,pa:.2,
+ c:Object.assign({base:['#6e2438','#3d1220'],wall:['#d4b062','#3d1220'],lid:['#762a3f','#762a3f']},GOLDC)});
+})();
+
+const SHOW=[0,20,21,22,23,1,2,3,9,10,11,12,13,14,15,16,17,18,19];
 function setD(i){applyD(i);pick(ci);[...$('dz').children].forEach(b=>b.classList.toggle('on',+b.dataset.i===i));$('dn').textContent='تصميم '+(i+1)+' · '+DZ[i].n+' — '+DZ[i].s}
 SHOW.forEach(i=>{const b=document.createElement('button');b.textContent=i+1;b.dataset.i=i;b.onclick=()=>setD(i);$('dz').appendChild(b)});
 Promise.all([ready,imgs]).then(()=>{resize();setD(0);loop()});
